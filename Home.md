@@ -8,7 +8,7 @@
 
 1. Install a fortran compiler (gfortran from gcc).
 
-2. Install mpich (developement package of it: mpich-devel or mpich-dev; this will enable you to work with modules in fortran).
+2. Install openmpi and its development version (openmpi-dev) (or mpich-dev, developement package of mpich for fedora, in Ubuntu using mpich could be more problematic as many processes use openmpi by default).
 
 3. Install zlib-devel (and zlib).
 
