@@ -8,7 +8,7 @@
 
 1. Install a fortran compiler (gfortran from gcc).
 
-2. Install openmpi and its development version (openmpi-dev) (or mpich-dev, developement package of mpich for fedora, in Ubuntu using mpich could be more problematic as many processes use openmpi by default).
+2. Install openmpi and its development version (openmpi-dev) or mpich (and mpich-dev) (mpich is only recommended for fedora; in Ubuntu using mpich could lead to some extra work as some programms as e.g. paraview use openmpi by default, and it has to made sure, that compiling and running wabbit only uses mpich or openmpi but not both).
 
 3. Install zlib-devel (and zlib).
 
