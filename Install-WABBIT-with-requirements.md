@@ -84,7 +84,9 @@ WABBIT uses the HDF5 format to load and store results.
 ### Compilation from Source
 You can download official releases [here](https://www.hdfgroup.org/downloads/hdf5/source-code/).
 Additionally, older versions can be found on there [GitHub](https://github.com/HDFGroup/hdf5/tags).
-> :warning: Currently version 1.14.3 was found to not work with WABBIT as of 11.03.24
+> :warning: Currently version 1.14.3 was found to not work with WABBIT as of 11.03.24<br>
+> Version 1.14.4 was checked and does work as of 04.07.24
+
 Unpack and install, make sure your desired MPI implementation is loaded:
 ``` shell
 CC=mpicc ./configure --prefix=$PWD/install --enable-fortran --enable-parallel
