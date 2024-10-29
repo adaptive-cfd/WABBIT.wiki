@@ -20,7 +20,11 @@ LD_RUN_PATH=${LD_LIBRARY_PATH}
 # WABBIT Python Tools, path to bin folder
 export WABBIT_PT_ROOT=[insert]
 export PATH=${PATH}:${WABBIT_PT_ROOT}
-export PYTHONPATH=$PYTHONPATH:${WABBIT_PT_ROOT}/..
+if [ -n "$PYTHONPATH" ]; then
+	export PYTHONPATH=$PYTHONPATH:${WABBIT_PT_ROOT}/..
+else
+	export PYTHONPATH=${WABBIT_PT_ROOT}/..
+fi
 ```
 
 ## Loading prerequisites using modules
