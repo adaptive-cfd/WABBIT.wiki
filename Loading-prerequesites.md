@@ -19,13 +19,11 @@ LD_RUN_PATH=${LD_LIBRARY_PATH}
 
 # WABBIT Python Tools
 export WABBIT_PT_ROOT=[insert]
-export PATH=${PATH}:${WABBIT_PT_ROOT}/bin
-export PYTHONPATH=${PYTHONPATH}:${WABBIT_PT_ROOT}
+export PATH=${PATH}:${WABBIT_PT_ROOT}
 ```
-These can be stored in a file in the wabbit folder and loaded with `source` or loaded automatically when added to `$HOME/.bashrc`.
 
 ## Loading prerequisites using modules
-Environment Modules is a package to quickly load and unload packages or libraries. Following a short description to set up modules and the necessary modulefiles in order to setup a working implementation for WABBIT.
+Environment Modules is a package to quickly load and unload libraries. Following a short description to set up modules and the necessary modulefiles in order to setup a working implementation for WABBIT.
 
 ### Compile modules from source
 Modules depends on TCL which we will need to build first.
@@ -61,7 +59,7 @@ Following modulefiles for the different prerequesites, save them in file called 
 ``` tcl
 #%Module1.0
 ## Specify the location where openmpi is installed
-set OPENMPI_ROOT [Insert]
+set OPENMPI_ROOT [insert]
 
 ## append variables
 prepend-path PATH $OPENMPI_ROOT/bin
@@ -72,7 +70,7 @@ prepend-path LD_LIBRARY_PATH $OPENMPI_ROOT/lib64
 ``` tcl
 #%Module1.0
 ## Specify the location where HDF5 is installed
-setenv HDF_ROOT [Insert]
+setenv HDF_ROOT [insert]
 setenv HDF_SOURCE $env(HDF_ROOT)/..
 
 ## Set the LD_LIBRARY_PATH environment variable
@@ -86,19 +84,19 @@ setenv LD_RUN_PATH $env(LD_LIBRARY_PATH)
 ``` tcl
 #%Module1.0
 ## Specify the location where blas is installed
-set BLAS_ROOT [Insert]
+setenv WABBIT_BLAS_ROOT [insert]
 
 ## append variables
-prepend-path LD_LIBRARY_PATH $BLAS_ROOT
+prepend-path LD_LIBRARY_PATH $env(WABBIT_BLAS_ROOT)
 ```
 ### Modulefile for LAPACK
 ``` tcl
 #%Module1.0
 ## Specify the location where lapack is installed
-set LAPACK_ROOT [insert]
+setenv WABBIT_LAPACK_ROOT [insert]
 
 ## append variables
-prepend-path LD_LIBRARY_PATH $LAPACK_ROOT
+prepend-path LD_LIBRARY_PATH $env(LAPACK_ROOT)
 ```
 ### Modulefile for WABBIT Python Tools
 ``` tcl
@@ -107,10 +105,5 @@ prepend-path LD_LIBRARY_PATH $LAPACK_ROOT
 set PYTHON_TOOLS_PATH [insert]
 
 ## append variables
-prepend-path PATH $PYTHON_TOOLS_PATH/bin
-if { [info exists ::env(PYTHONPATH)] } {
-	prepend-path PYTHONPATH "${PYTHON_TOOLS_PATH}"
-} else {
-	setenv PYTHONPATH "${PYTHON_TOOLS_PATH}"
-}
+prepend-path PATH $PYTHON_TOOLS_PATH
 ```
