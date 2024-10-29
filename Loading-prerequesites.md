@@ -17,9 +17,10 @@ export HDF_SOURCE=${HDF_ROOT}/..  # if configured with $PWD/install
 LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:${HDF_ROOT}/lib:${HDF_ROOT}/lib64
 LD_RUN_PATH=${LD_LIBRARY_PATH}
 
-# WABBIT Python Tools
+# WABBIT Python Tools, path to bin folder
 export WABBIT_PT_ROOT=[insert]
 export PATH=${PATH}:${WABBIT_PT_ROOT}
+export PYTHONPATH=$PYTHONPATH:${WABBIT_PT_ROOT}/..
 ```
 
 ## Loading prerequisites using modules
@@ -101,9 +102,14 @@ prepend-path LD_LIBRARY_PATH $env(LAPACK_ROOT)
 ### Modulefile for WABBIT Python Tools
 ``` tcl
 #%Module1.0
-## Specify the location where the python tools are located
+## Specify the location where the python tools are located, path to bin folder
 set PYTHON_TOOLS_PATH [insert]
 
 ## append variables
 prepend-path PATH $PYTHON_TOOLS_PATH
+if { [info exists ::env(PYTHONPATH)] } {
+	prepend-path PYTHONPATH "${PYTHON_TOOLS_PATH}/.."
+} else {
+	setenv PYTHONPATH "${PYTHON_TOOLS_PATH}/.."
+}
 ```
