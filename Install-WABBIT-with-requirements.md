@@ -21,7 +21,7 @@ gfortran --version
 ```
 
 ### apt
-Install with `apt`:
+Install with `apt` (on UBUNTU-based operating systems):
 ``` shell
 sudo apt-get install gfortran
 ```
@@ -33,7 +33,7 @@ Check installation via:
 git --version
 ```
 
-### Installation using apt
+### Installation using `apt` (on UBUNTU-based operating systems)
 ``` shell
 sudo apt-get install git
 ```
@@ -54,13 +54,18 @@ cp make.inc.example make.inc  # use example make as make
 make -j8
 ```
 
-### Installation using apt
+### Installation using apt (Ubuntu linux)
 ``` shell
 sudo apt-get install libblas-dev liblapack-dev
 ```
 
+### Installation using `dnf`(fedora linux)
+```shell
+sudo dnf install lapack-devel blas-devel
+```
+
 ## MPI (OpenMPI)
-As a parallel program, WABBIT it is based on MPI. We recommend OpenMPI.
+As a parallel program, WABBIT uses mpi.
 
 ### Compilation from source
 You can get the latest version of OpenMPI [here](https://www-lb.open-mpi.org/software/ompi/current/).
@@ -93,6 +98,8 @@ CC=mpicc ./configure --prefix=$PWD/install --enable-fortran --enable-parallel
 make -j8
 make -j8 install
 ```
+
+Using the above code, HDF5 is installed in the `/install`subfolder of the current directory `$PWD`. You will have to tell WABBIT where to find it by setting `export HDF_ROOT=$PWD/install`. Of course, you can install the compiled version of HDF also in another folder (e.g. simply `$PWD` and then set `$HDF_ROOT` acoordingly.)
 
 The HDF5-installation can be checked with the following time. This might take time.
 ``` shell
