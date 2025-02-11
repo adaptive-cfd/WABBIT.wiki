@@ -4,7 +4,7 @@
 ## Getting Started
 ### Additional information to get WABBIT running on a PC with Fedora or Ubuntu
 
-(For installation of programms use apt in Ubuntu or dnf in Fedora. Search for available programms first using the search option)
+(For installation of programms use `apt` in Ubuntu or `dnf` in Fedora. Search for available programms first using the search option)
 
 1. Install a fortran compiler (gfortran from gcc).
 
@@ -17,24 +17,47 @@ Do not forget to export the variables as written on the WABBIT mainpage; if you 
 
 5. Install the BLAS and LAPACK library and their development packages (if you install lapack-devel then blas, blas-devel and lapack should be installed automatically).
 
-6. Clone WABBIT and run "make".
+6. Install the `python-tools` repository somewhere. Note that you will have to update this repository from time to time. 
+```
+cd /home/user/PYTHON/ 
 
-7. Try to run the tests.
+# get a copy of the repository
+git clone https://github.com/adaptive-cfd/python-tools .              
+
+# add the path to the PYTHONPATH variable (such that other python scripts can use "import wabbit_tools")
+export PYTHONPATH=$PYTHONPATH:/home/user/PYTHON/
+
+# add it to bash path (such that you can use commands like "wabbit-compare-hdffiles.py" in the shell)
+export PATH=${PATH}:$HOME/Documents/PYTHON:$HOME/Documents/PYTHON/bin 
+
+# test if that all worked: 
+which wabbit-compare-hdffiles.py 
+
+# the output of this command should be_
+# /home/user/PYTHON/bin/wabbit-compare-hdffiles.py_
+
+# after a while, check if there are updates available:
+cd /home/user/PYTHON/
+git pull
+```
+
+6. Clone WABBIT and run `make`.
+
+
+7. Try to run the tests with `make test`.
 
 Failing tests could be caused by (a.) memory issues and (b.) if the versions of mpi library are not used correctly.
 Check on the log-file of one of the failed tests.
 
 <ol type="a">
   <li>Set the memory, WABBIT will use a bit lower than half of your working storage using
-export memory="--memory=3.0GB"
+export `memory="--memory=3.0GB"`
 (here for example the working storage is 8GB)
 
-And have a look at the file main.f90. Comment out the part, where "check redundant nodes" is executed.
-try again to run the tests...
-(please remember this change when you get the latest version from github the next time!)</li>
-  <li>(especially interesting for Ubuntu users)
 check the versions of mpi used
+```
 mpif90 –v
 mpirun --version
-Both should be mpich. In case the runs are executed by (for example) openmpi you can either remove this programm (remove openmpi-bin and libopenmpi-dev in case these are installed at your system) or somehow tell your system to prefere mpich and not openmpi. </li>
+```
+Both should be `mpich`. In case the runs are executed by (for example) openmpi you can either remove this programm (remove openmpi-bin and libopenmpi-dev in case these are installed at your system) or somehow tell your system to prefere mpich and not openmpi. </li>
 </ol>
