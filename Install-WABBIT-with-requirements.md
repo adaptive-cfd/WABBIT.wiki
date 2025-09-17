@@ -15,7 +15,7 @@ Some packages are optional to assist in the compilation process:
 A detailed explanation for each package can be found below. A compilation from source for OpenMPI as well as HDF5 are suggested.
 
 ## Fortran Compiler (GFortran)
-WABBIT is build with Fortran. In order to compile a Fortran compiler is therefore needed.
+WABBIT is build with `gfortran` or `mpiifort` (or in fact any other FORTRAN compiler, but most people will probably use `gfortran` locally and `mpiifort` on supercomputers). In order to compile a Fortran compiler is therefore needed.
 Check installation via:
 ``` shell
 gfortran --version
