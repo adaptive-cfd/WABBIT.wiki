@@ -6,6 +6,7 @@ Several packages are required in order to successfully compile and run WABBIT:
 4. HDF5
 5. WABBIT Python Tools
 6. Python packages numpy, h5py
+7. FFTW
 
 Some packages are optional to assist in the compilation process:
 
@@ -153,3 +154,26 @@ Unpack and compile, make sure all necessary packages are loaded:
 make -j8 all
 make test
 ```
+
+## Install FFTW
+FFTW is the basic fast Fourier transform. It is used by the latest version of WABBIT (2025) for the Poisson solver (incompressible fluid dynamics instead of the artificial compressibility method)
+Note on many machines, FFTW is already installed, but you still have to worry about linking it to WABBIT. It's not really hard to install FFTW, so we suggest you simply install it in your home folder.
+
+    cd $HOME  
+    mkdir src
+    cd src
+    wget http://www.fftw.org/fftw-3.3.4.tar.gz  
+    tar vxzf fftw-3.3.4.tar.gz
+    cd fftw-3.3.4  
+    ./configure --prefix=$PWD --enable-sse2 --enable-openmp  --enable-mpi
+    make clean
+    make
+    make install
+
+Tell flusi where to find FFTW:
+
+    export FFT_ROOT=$PWD
+    # you might want to add this to your .bashrc:
+    echo "export FFT_ROOT=$HOME/src/fftw-3.3.4" >> $HOME/.bashrc
+
+Note: on some newer machines, depending on the configuration, the compiler builds the library in `$FFT_ROOT/lib64` and not in `$FFT_ROOT/lib`. In that case, please make a softlink `ln -s lib64/ lib/`
