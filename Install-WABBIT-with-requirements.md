@@ -21,10 +21,12 @@ Check installation via:
 gfortran --version
 ```
 
-### apt
-Install with `apt` (on UBUNTU-based operating systems):
+### Installation (on local machines)
+
 ``` shell
-sudo apt-get install gfortran
+sudo apt-get install gfortran # Install with `apt` (on UBUNTU-based operating systems)
+sudo dnf install gfortran # fedora-based operating systems
+
 ```
 
 ## GIT
