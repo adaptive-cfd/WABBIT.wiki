@@ -6,7 +6,7 @@ Several packages are required in order to successfully compile and run WABBIT:
 4. HDF5
 5. WABBIT Python Tools
 6. Python packages numpy, h5py
-7. FFTW
+7. FFTW (optional, only when using the Poisson Solver)
 
 Some packages are optional to assist in the compilation process:
 
@@ -157,7 +157,7 @@ make -j8 all
 make test
 ```
 
-## Install FFTW
+## Install FFTW (optional)
 FFTW is the basic fast Fourier transform. It is used by the latest version of WABBIT (2025) for the Poisson solver (incompressible fluid dynamics instead of the artificial compressibility method)
 Note on many machines, FFTW is already installed, but you still have to worry about linking it to WABBIT. It's not really hard to install FFTW, so we suggest you simply install it in your home folder.
 
